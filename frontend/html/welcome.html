@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Smart Surveillance</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="nav-brand-icon">&#128065;</div>
+        <span>Smart Surveillance</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/" class="nav-link active">Home</a></li>
+        <li><a href="/dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="/alerts.html" class="nav-link">Alerts</a></li>
+        <li><a href="/logs.html" class="nav-link">Logs</a></li>
+        <li><a href="/audio.html" class="nav-link">Audio</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">&#127769;</button>
+</nav>
+
+<div class="container">
+    <div class="card" style="text-align: center; padding: var(--spacing-2xl);">
+        <div style="margin-bottom: var(--spacing-xl);">
+            <div style="font-size: 4rem; margin-bottom: var(--spacing-lg);">&#128065;</div>
+            <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: var(--spacing-md);">
+                Smart Surveillance System
+            </h1>
+            <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Real-time audio and video monitoring with intelligent detection, alerts, and comprehensive logging.
+            </p>
+        </div>
+
+        <div class="stats-grid mb-4" style="max-width: 800px; margin: 0 auto var(--spacing-xl);">
+            <div class="stat-card">
+                <div class="stat-value">&#127909;</div>
+                <div class="stat-label">Video Detection</div>
+                <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-top: var(--spacing-sm);">
+                    YOLO-powered object detection
+                </p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">&#128266;</div>
+                <div class="stat-label">Audio Detection</div>
+                <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-top: var(--spacing-sm);">
+                    MFCC + ML model analysis
+                </p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">&#128231;</div>
+                <div class="stat-label">Email Alerts</div>
+                <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-top: var(--spacing-sm);">
+                    SMTP notification system
+                </p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">&#128241;</div>
+                <div class="stat-label">SMS Ready</div>
+                <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-top: var(--spacing-sm);">
+                    Gateway integration ready
+                </p>
+            </div>
+        </div>
+
+        <div class="btn-group" style="justify-content: center;">
+            <a href="/dashboard.html" class="btn btn-primary" style="min-width: 180px;">
+                <span>&#127919;</span> Go to Dashboard
+            </a>
+            <a href="/alerts.html" class="btn btn-secondary" style="min-width: 180px;">
+                <span>&#128203;</span> View Alerts
+            </a>
+        </div>
+
+        <div style="margin-top: var(--spacing-2xl); padding-top: var(--spacing-xl); border-top: 1px solid var(--border-light);">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: var(--spacing-lg);">System Features</h3>
+            <div class="grid" style="text-align: left; max-width: 900px; margin: 0 auto;">
+                <div style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">&#9889;</div>
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: var(--spacing-xs);">Real-time Detection</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">Instant video and audio analysis with minimal latency</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--success) 0%, var(--success-light) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">&#128276;</div>
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: var(--spacing-xs);">Smart Alerts</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">Intelligent notification system with cooldown management</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--info) 0%, var(--info-light) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">&#128202;</div>
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: var(--spacing-xs);">Comprehensive Logs</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">Detailed event tracking and system monitoring</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--warning) 0%, var(--warning-light) 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">&#128241;</div>
+                    <div>
+                        <h4 style="font-weight: 600; margin-bottom: var(--spacing-xs);">Mobile Ready</h4>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">Responsive design works on all devices</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/" class="footer-link">Home</a>
+        <a href="/dashboard.html" class="footer-link">Dashboard</a>
+        <a href="/alerts.html" class="footer-link">Alerts</a>
+        <a href="/logs.html" class="footer-link">Logs</a>
+        <a href="/audio.html" class="footer-link">Audio</a>
+    </div>
+    <p>&copy; 2026 Smart Surveillance System. All rights reserved.</p>
+</footer>
+
+<script>
+    function toggleTheme() {
+        const theme = document.documentElement.getAttribute("data-theme");
+        const next = theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("theme") || "light"
+    );
+</script>
+
+</body>
+</html>

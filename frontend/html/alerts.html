@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts | Smart Surveillance</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="nav-brand-icon">&#128065;</div>
+        <span>Smart Surveillance</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="/alerts.html" class="nav-link active">Alerts</a></li>
+        <li><a href="/logs.html" class="nav-link">Logs</a></li>
+        <li><a href="/audio.html" class="nav-link">Audio</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">&#127769;</button>
+</nav>
+
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">Alerts</h1>
+        <p class="page-subtitle">Detected events and notifications history</p>
+    </header>
+
+    <div class="stats-grid mb-4">
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="totalAlerts">0</div>
+            <div class="stat-label">Total Alerts</div>
+        </div>
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="videoAlerts">0</div>
+            <div class="stat-label">Video Alerts</div>
+        </div>
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="audioAlerts">0</div>
+            <div class="stat-label">Audio Alerts</div>
+        </div>
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="lastAlert">--</div>
+            <div class="stat-label">Last Alert</div>
+        </div>
+    </div>
+
+    <div class="card slide-up">
+        <div class="card-header">
+            <h3 class="card-title">
+                <span class="card-icon">&#128203;</span>
+                Alert History
+            </h3>
+            <div style="display: flex; gap: var(--spacing-sm);">
+                <select id="filterType" class="form-input form-select" style="width: auto; padding: var(--spacing-sm) var(--spacing-md);">
+                    <option value="all">All Types</option>
+                    <option value="video_detection">Video Detection</option>
+                    <option value="audio_detection">Audio Detection</option>
+                </select>
+                <button class="btn btn-secondary" onclick="fetchAlerts()">
+                    <span>&#8635;</span> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Timestamp (UTC)</th>
+                        <th>Type</th>
+                        <th>Label</th>
+                        <th>Confidence</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="alertsTableBody">
+                    <!-- Filled dynamically by alerts.js -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-empty" id="noAlerts" style="display: none;">
+            <div class="table-empty-icon">&#128276;</div>
+            <p>No alerts recorded yet.</p>
+            <p style="font-size: 0.875rem; color: var(--text-tertiary);">Start detection from the dashboard to see alerts here.</p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/" class="footer-link">Home</a>
+        <a href="/dashboard.html" class="footer-link">Dashboard</a>
+        <a href="/alerts.html" class="footer-link">Alerts</a>
+        <a href="/logs.html" class="footer-link">Logs</a>
+        <a href="/audio.html" class="footer-link">Audio</a>
+    </div>
+    <p>&copy; 2026 Smart Surveillance System. All rights reserved.</p>
+</footer>
+
+<script src="/js/alerts.js"></script>
+<script>
+    function toggleTheme() {
+        const theme = document.documentElement.getAttribute("data-theme");
+        const next = theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("theme") || "light"
+    );
+</script>
+
+</body>
+</html>

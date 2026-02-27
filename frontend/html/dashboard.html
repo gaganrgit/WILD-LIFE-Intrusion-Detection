@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart Surveillance</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="nav-brand-icon">&#128065;</div>
+        <span>Smart Surveillance</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="/alerts.html" class="nav-link">Alerts</a></li>
+        <li><a href="/logs.html" class="nav-link">Logs</a></li>
+        <li><a href="/audio.html" class="nav-link">Audio</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">&#127769;</button>
+</nav>
+
+<div class="container">
+    <header class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Real-time monitoring and control panel</p>
+    </header>
+
+    <div class="stats-grid mb-4">
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="statVideo">--</div>
+            <div class="stat-label">Video Status</div>
+            <span class="stat-change" id="statVideoChange">Active</span>
+        </div>
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="statAudio">--</div>
+            <div class="stat-label">Audio Status</div>
+            <span class="stat-change" id="statAudioChange">Active</span>
+        </div>
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="statAlerts">0</div>
+            <div class="stat-label">Total Alerts</div>
+            <span class="stat-change positive">&#9650; Live</span>
+        </div>
+        <div class="stat-card slide-up">
+            <div class="stat-value" id="statUptime">--:--</div>
+            <div class="stat-label">System Uptime</div>
+            <span class="stat-change positive">&#10003; OK</span>
+        </div>
+    </div>
+
+    <div class="grid grid-2">
+        <!-- Video Detection Control -->
+        <div class="card scale-in">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <span class="card-icon">&#127909;</span>
+                    Video Detection
+                    <span id="videoIndicator" class="indicator off"></span>
+                </h3>
+            </div>
+            <div class="btn-group mb-3">
+                <button class="btn btn-success" id="startVideoBtn">
+                    <span>&#9658;</span> Start Detection
+                </button>
+                <button class="btn btn-danger" id="stopVideoBtn">
+                    <span>&#9632;</span> Stop Detection
+                </button>
+            </div>
+            <div class="status" id="videoStatus">
+                <span class="spinner" style="display: none;"></span>
+                <span>Unknown</span>
+            </div>
+        </div>
+
+        <!-- Audio Detection Control -->
+        <div class="card scale-in">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <span class="card-icon">&#128266;</span>
+                    Audio Detection
+                    <span id="audioIndicator" class="indicator off"></span>
+                </h3>
+            </div>
+            <div class="btn-group mb-3">
+                <button class="btn btn-success" id="startAudioBtn">
+                    <span>&#9658;</span> Start Detection
+                </button>
+                <button class="btn btn-danger" id="stopAudioBtn">
+                    <span>&#9632;</span> Stop Detection
+                </button>
+            </div>
+            <div class="status" id="audioStatus">
+                <span class="spinner" style="display: none;"></span>
+                <span>Unknown</span>
+            </div>
+        </div>
+
+        <!-- Live Video Stream -->
+        <div class="card scale-in" style="grid-column: span 2;">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <span class="card-icon">&#128247;</span>
+                    Live Video Stream
+                </h3>
+                <div class="video-live">LIVE</div>
+            </div>
+            <div class="video-container">
+                <img src="/video/stream" alt="Live Video Stream" id="videoStream">
+                <div class="video-overlay">
+                    <div class="video-info">
+                        <span>Camera 1</span>
+                        <span>|</span>
+                        <span id="streamFps">30 FPS</span>
+                    </div>
+                    <div class="video-info">
+                        <span id="streamResolution">1920x1080</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card mt-4 slide-up">
+        <div class="card-header">
+            <h3 class="card-title">
+                <span class="card-icon">&#128203;</span>
+                Recent Activity
+            </h3>
+            <button class="btn btn-secondary btn-icon" onclick="refreshActivity()" title="Refresh">&#8635;</button>
+        </div>
+        <div class="timeline" id="activityTimeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-time">Waiting for events...</div>
+                    <div class="timeline-title">System Ready</div>
+                    <div class="timeline-description">Detection systems are ready to start monitoring.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-links">
+        <a href="/" class="footer-link">Home</a>
+        <a href="/dashboard.html" class="footer-link">Dashboard</a>
+        <a href="/alerts.html" class="footer-link">Alerts</a>
+        <a href="/logs.html" class="footer-link">Logs</a>
+        <a href="/audio.html" class="footer-link">Audio</a>
+    </div>
+    <p>&copy; 2026 Smart Surveillance System. All rights reserved.</p>
+</footer>
+
+<script src="/js/dashboard.js"></script>
+<script>
+    // Theme toggle function
+    function toggleTheme() {
+        const theme = document.documentElement.getAttribute("data-theme");
+        const next = theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    // Initialize theme
+    document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("theme") || "light"
+    );
+
+    // Refresh activity function
+    function refreshActivity() {
+        fetchAlerts();
+    }
+
+    // Fetch recent alerts for activity timeline
+    async function fetchAlerts() {
+        try {
+            const response = await fetch("/api/alerts?limit=5");
+            if (!response.ok) throw new Error("Failed to fetch alerts");
+            
+            const alerts = await response.json();
+            const timeline = document.getElementById("activityTimeline");
+            
+            if (alerts.length === 0) {
+                timeline.innerHTML = `
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-time">No recent activity</div>
+                            <div class="timeline-title">System Idle</div>
+                            <div class="timeline-description">No detection events recorded yet.</div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            timeline.innerHTML = alerts.map(alert => `
+                <div class="timeline-item ${alert.type.includes('video') ? 'success' : 'warning'}">
+                    <div class="timeline-content">
+                        <div class="timeline-time">${alert.timestamp || 'Unknown'}</div>
+                        <div class="timeline-title">${alert.payload?.label || alert.type || 'Unknown Event'}</div>
+                        <div class="timeline-description">
+                            Confidence: ${alert.payload?.confidence ? (alert.payload.confidence * 100).toFixed(1) + '%' : 'N/A'}
+                            <span class="badge badge-${alert.type.includes('video') ? 'success' : 'warning'}">${alert.type}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+        } catch (error) {
+            console.error("Failed to fetch alerts:", error);
+        }
+    }
+
+    // Initialize activity timeline
+    fetchAlerts();
+    setInterval(fetchAlerts, 10000);
+
+    // Update stats periodically
+    setInterval(() => {
+        fetch("/api/status")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("statVideo").textContent = data.video ? "Active" : "Idle";
+                document.getElementById("statAudio").textContent = data.audio ? "Active" : "Idle";
+            })
+            .catch(console.error);
+    }, 3000);
+</script>
+
+</body>
+</html>
